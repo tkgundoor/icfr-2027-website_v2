@@ -1,3 +1,21 @@
 git add .
 git commit -m "Latest website updates"
 git push origin main
+
+
+Google Dorking for Financial & Lifestyle Keywords
+
+Advanced search operators narrow public search-engine results to a specific subject, platform, or document type —no special software required.
+site:instagram.com "Rohan Mehta" farmhouse
+Restricts search to Instagram profile/post pages mentioning the subject and a lifestyle keyword.
+
+"Rohan Mehta" ("sponsored" OR "collab" OR "paid partnership")
+
+Surfaces brand-deal disclosures across any indexed platform —key for influencer income checks.
+filetype:pdf "GST invoice" "Mehta Enterprises"
+Finds indexed PDF invoices or leaked business documents referencing a firm name.
+site:linkedin.com/in "Mehta Enterprises" OR "Mehta Traders"
+Locates LinkedIn profiles tied to an undisclosed business entity.
+intitle:"index of" "Mehta" income OR statement
+Searches exposed/misconfigured directory listings —use cautiously, verify legality of access.
+15
