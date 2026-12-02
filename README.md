@@ -13,6 +13,9 @@ They appear on every page automatically and the matching buttons switch on.
 ## Site visit counter
 The footer counter records total page visits in Upstash Redis and is shared across all pages. In the Vercel project, connect an Upstash Redis database and make sure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are available to the deployment, then redeploy. The counter will not work in local-file previews or on static hosts that do not run the Vercel API function.
 
+## Vercel Web Analytics
+The plain HTML pages load Vercel's Web Analytics script directly. Enable Web Analytics in the Vercel project dashboard and redeploy; the React `<Analytics />` component is only for React/Next.js applications.
+
 ## Before launch
 - Replace `https://www.example.org/` with your real domain in `sitemap.xml`, `robots.txt` and the `canonical` / `og:` tags (search and replace across the HTML files).
 - Add dates in `important-dates.html` and `index.html` (search for "Updating soon"), the programme in `schedule.html`, and speaker talk topics in `speakers.html`.
