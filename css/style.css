@@ -237,6 +237,8 @@ textarea{min-height:140px;resize:vertical}
 .site-footer li{margin-bottom:7px}
 .site-footer a{color:#f0c36a}
 .site-footer .upd{color:#ffd9a8}
+.visitor-count{margin:0;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:.9rem}
+.visitor-count strong{color:#fff;font-variant-numeric:tabular-nums}
 .legal{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 .cmt-ack{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border-top:1px solid rgba(255,255,255,.12);color:#d9bfca}
 .cmt-ack p{max-width:900px;margin:0;font-size:.9rem}

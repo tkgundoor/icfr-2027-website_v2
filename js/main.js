@@ -22,6 +22,28 @@
     if (a.getAttribute('data-label')) a.textContent = a.getAttribute('data-label');
   });
 
+  /* ---- site visit counter ---- */
+  var visitCount = $('[data-site-visits]');
+  if (visitCount) {
+    if (window.location.protocol === 'file:') {
+      visitCount.textContent = 'Available after deployment';
+    } else {
+      fetch('/.netlify/functions/visitor-count', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      }).then(function (response) {
+        if (!response.ok) throw new Error('Visitor count request failed');
+        return response.json();
+      }).then(function (data) {
+        if (!Number.isSafeInteger(data.count) || data.count < 1) throw new Error('Invalid visitor count response');
+        visitCount.textContent = data.count.toLocaleString();
+      }).catch(function () {
+        visitCount.textContent = 'Temporarily unavailable';
+      });
+    }
+  }
+
   /* ---- header: shadow, mobile menu, More dropdown ---- */
   var header = $('.site-header');
   var toTop = $('.to-top');

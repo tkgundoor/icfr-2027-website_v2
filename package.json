@@ -1,0 +1,10 @@
+{
+  "name": "icfr-2027-website-v2",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
