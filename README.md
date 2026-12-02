@@ -11,7 +11,7 @@ Edit `js/config.js`: email, phone, address, submission portal link, registration
 They appear on every page automatically and the matching buttons switch on.
 
 ## Site visit counter
-The footer counter records total page visits in Netlify Blobs and is shared across all pages. It requires deploying the site to Netlify with Node.js 18 or newer; it will not count visits when previewing the pages as local files or on a host without Netlify Functions and Blobs.
+The footer counter records total page visits in Upstash Redis and is shared across all pages. In the Vercel project, connect an Upstash Redis database and make sure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are available to the deployment, then redeploy. The counter will not work in local-file previews or on static hosts that do not run the Vercel API function.
 
 ## Before launch
 - Replace `https://www.example.org/` with your real domain in `sitemap.xml`, `robots.txt` and the `canonical` / `og:` tags (search and replace across the HTML files).

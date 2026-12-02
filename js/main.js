@@ -28,18 +28,24 @@
     if (window.location.protocol === 'file:') {
       visitCount.textContent = 'Available after deployment';
     } else {
-      fetch('/.netlify/functions/visitor-count', {
+      fetch('/api/visitor-count', {
         method: 'POST',
         cache: 'no-store',
         headers: { Accept: 'application/json' }
       }).then(function (response) {
-        if (!response.ok) throw new Error('Visitor count request failed');
+        if (!response.ok) {
+          return response.json().then(function (data) {
+            throw new Error(data.error || 'Visitor count request failed');
+          });
+        }
         return response.json();
       }).then(function (data) {
         if (!Number.isSafeInteger(data.count) || data.count < 1) throw new Error('Invalid visitor count response');
         visitCount.textContent = data.count.toLocaleString();
-      }).catch(function () {
-        visitCount.textContent = 'Temporarily unavailable';
+      }).catch(function (error) {
+        visitCount.textContent = error.message === 'COUNTER_STORAGE_NOT_CONFIGURED'
+          ? 'Storage setup required'
+          : 'Temporarily unavailable';
       });
     }
   }
