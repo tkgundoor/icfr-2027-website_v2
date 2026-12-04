@@ -1,3 +1,6 @@
+
+git lfs track "*.psd"
+
 git add .
 git commit -m "Latest website updates"
 git push origin main

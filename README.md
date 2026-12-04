@@ -11,7 +11,7 @@ Edit `js/config.js`: email, phone, address, submission portal link, registration
 They appear on every page automatically and the matching buttons switch on.
 
 ## Site visit counter
-The footer counter records total page visits in Upstash Redis and is shared across all pages. In the Vercel project, connect an Upstash Redis database and make sure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are available to the deployment, then redeploy. The counter will not work in local-file previews or on static hosts that do not run the Vercel API function.
+The footer counter records total page visits in Upstash Redis and is shared across all pages. In the Vercel project, connect an Upstash Redis database and make its REST URL and token available as either `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` or `KV_REST_API_URL` / `KV_REST_API_TOKEN`, then redeploy. The counter will not work in local-file previews or on static hosts that do not run the Vercel API function.
 
 ## Vercel Web Analytics
 The plain HTML pages load Vercel's Web Analytics script directly. Enable Web Analytics in the Vercel project dashboard and redeploy; the React `<Analytics />` component is only for React/Next.js applications.
